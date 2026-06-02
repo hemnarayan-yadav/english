@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Seekho — Zero to Hero v3 🚀</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+:root{
+  --bg:#0f0e17;--card:#1a1828;--card2:#221f35;--card3:#13111e;
+  --accent:#ff6b35;--yellow:#ffd60a;--green:#06d6a0;--blue:#4cc9f0;
+  --purple:#9b5de5;--pink:#f15bb5;--red:#ef233c;
+  --text:#fffffe;--muted:#a7a9be;--radius:18px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Nunito',sans-serif;font-size:16px;line-height:1.75;overflow-x:hidden;}
+
+/* ─── HERO ─── */
+.hero{background:linear-gradient(135deg,#1a0533,#0f0e17 50%,#001a2c);text-align:center;padding:56px 20px 38px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(155,93,229,.18) 0%,transparent 70%);pointer-events:none;}
+.hero h1{font-family:'Baloo 2',cursive;font-size:clamp(2rem,6vw,3.8rem);font-weight:800;background:linear-gradient(90deg,var(--yellow),var(--accent),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:10px;}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:580px;margin:0 auto 22px;}
+.badge-row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:14px;}
+.badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:50px;padding:5px 14px;font-size:.82rem;font-weight:700;}
+.version-tag{display:inline-block;background:linear-gradient(90deg,var(--purple),var(--pink));color:#fff;font-size:.72rem;font-weight:800;padding:3px 14px;border-radius:50px;letter-spacing:1.5px;text-transform:uppercase;}
+
+/* ─── TABS ─── */
+.tabs-wrapper{position:sticky;top:0;z-index:100;background:rgba(15,14,23,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07);padding:0 12px;}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:10px 0;scrollbar-width:none;max-width:1060px;margin:0 auto;}
+.tabs::-webkit-scrollbar{display:none;}
+.tab{flex-shrink:0;padding:8px 16px;border-radius:50px;border:none;background:transparent;color:var(--muted);font-family:'Nunito',sans-serif;font-weight:700;font-size:.86rem;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tab:hover{color:var(--text);background:rgba(255,255,255,.06);}
+.tab.active{background:var(--accent);color:#fff;}
+
+/* ─── LAYOUT ─── */
+.content{max-width:940px;margin:0 auto;padding:28px 16px 90px;}
+.section{display:none;}.section.active{display:block;}
+
+/* ─── CARD ─── */
+.card{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:20px;border:1px solid rgba(255,255,255,.055);position:relative;overflow:hidden;}
+.card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent);border-radius:4px 0 0 4px;}
+.card.green::before{background:var(--green);}
+.card.blue::before{background:var(--blue);}
+.card.purple::before{background:var(--purple);}
+.card.yellow::before{background:var(--yellow);}
+.card.pink::before{background:var(--pink);}
+.card.red::before{background:var(--red);}
+.card h2{font-family:'Baloo 2',cursive;font-size:1.45rem;font-weight:800;margin-bottom:10px;}
+.card h3{font-size:1.05rem;font-weight:700;margin:18px 0 8px;color:var(--yellow);}
+
+/* ─── TRICK BOXES ─── */
+.trick{background:linear-gradient(135deg,rgba(255,214,10,.1),rgba(255,107,53,.08));border:1px solid rgba(255,214,10,.28);border-radius:12px;padding:13px 16px;margin:12px 0;font-size:.93rem;}
+.trick-label{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--yellow);margin-bottom:4px;}
+
+.super-trick{background:linear-gradient(135deg,rgba(155,93,229,.15),rgba(241,91,181,.1));border:2px solid rgba(155,93,229,.4);border-radius:14px;padding:18px 20px;margin:18px 0;position:relative;}
+.super-trick::before{content:'⚡ SUPER TRICK';position:absolute;top:-13px;left:16px;background:var(--purple);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:1.5px;padding:3px 12px;border-radius:50px;}
+
+.science-box{background:linear-gradient(135deg,rgba(76,201,240,.1),rgba(6,214,160,.07));border:2px solid rgba(76,201,240,.35);border-radius:14px;padding:18px 20px;margin:18px 0;position:relative;}
+.science-box::before{content:'🔬 SCIENCE TRICK';position:absolute;top:-13px;left:16px;background:var(--blue);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:1.5px;padding:3px 12px;border-radius:50px;}
+
+.oneline{background:rgba(255,214,10,.07);border-left:3px solid var(--yellow);border-radius:0 10px 10px 0;padding:10px 16px;margin:10px 0;font-size:.94rem;}
+.oneline-label{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--yellow);display:block;margin-bottom:3px;}
+
+/* ─── EXAMPLE ─── */
+.example{background:rgba(6,214,160,.07);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:10px 16px;margin:10px 0;font-size:.93rem;}
+.example .en{font-weight:700;color:var(--green);}
+.example .hi{color:var(--muted);font-size:.86rem;margin-top:2px;}
+
+/* ─── BREAKDOWN ─── */
+.breakdown{background:var(--card2);border-radius:14px;padding:15px 17px;margin:12px 0;border:1px solid rgba(255,255,255,.07);}
+.breakdown .sent{font-size:1.03rem;font-weight:700;margin-bottom:12px;}
+.bd-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.chip{border-radius:8px;padding:6px 11px;font-size:.8rem;font-weight:800;text-align:center;min-width:70px;}
+.chip .lbl{font-size:.63rem;opacity:.75;display:block;font-weight:700;text-transform:uppercase;letter-spacing:.9px;margin-bottom:1px;}
+.chip .wd{font-size:.92rem;}
+.c-sub{background:rgba(255,107,53,.18);color:var(--accent);}
+.c-v{background:rgba(76,201,240,.18);color:var(--blue);}
+.c-obj{background:rgba(6,214,160,.18);color:var(--green);}
+.c-man{background:rgba(241,91,181,.18);color:var(--pink);}
+.c-pl{background:rgba(155,93,229,.18);color:var(--purple);}
+.c-time{background:rgba(255,214,10,.18);color:var(--yellow);}
+.c-help{background:rgba(255,255,255,.1);color:var(--muted);}
+.c-adj{background:rgba(255,214,10,.15);color:var(--yellow);}
+.c-neg{background:rgba(239,35,60,.15);color:var(--red);}
+.c-conj{background:rgba(155,93,229,.12);color:var(--purple);}
+.bd-note{font-size:.83rem;color:var(--muted);border-top:1px solid rgba(255,255,255,.07);padding-top:8px;margin-top:4px;line-height:1.6;}
+.bd-note strong{color:var(--text);}
+
+/* ─── FORMULA ─── */
+.formula{background:rgba(76,201,240,.09);border:1px dashed rgba(76,201,240,.35);border-radius:12px;padding:13px 18px;margin:12px 0;text-align:center;font-family:'Baloo 2',cursive;font-size:1.02rem;font-weight:700;color:var(--blue);}
+
+/* ─── TABLE ─── */
+.tbl-wrap{overflow-x:auto;margin:14px 0;}
+table{width:100%;border-collapse:collapse;font-size:.88rem;}
+th{background:rgba(255,255,255,.08);padding:9px 12px;text-align:left;font-weight:800;font-size:.78rem;text-transform:uppercase;letter-spacing:1px;}
+td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.045);vertical-align:top;}
+tr:hover td{background:rgba(255,255,255,.025);}
+
+/* ─── PILLS ─── */
+.pill{display:inline-block;padding:2px 11px;border-radius:50px;font-size:.76rem;font-weight:800;margin:2px 2px;}
+.pa{background:rgba(255,107,53,.18);color:var(--accent);}
+.pg{background:rgba(6,214,160,.15);color:var(--green);}
+.pb{background:rgba(76,201,240,.15);color:var(--blue);}
+.py{background:rgba(255,214,10,.15);color:var(--yellow);}
+.pp{background:rgba(155,93,229,.18);color:var(--purple);}
+.ppk{background:rgba(241,91,181,.18);color:var(--pink);}
+
+/* ─── STEPS ─── */
+.step{display:flex;gap:14px;margin-bottom:16px;align-items:flex-start;}
+.step-n{flex-shrink:0;width:34px;height:34px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.88rem;margin-top:2px;}
+.step-b{flex:1;}
+.step-b strong{display:block;font-size:.97rem;margin-bottom:3px;}
+
+/* ─── ROADMAP ─── */
+.roadmap{display:flex;flex-direction:column;position:relative;padding-left:38px;}
+.roadmap::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,var(--accent),var(--purple),var(--blue));border-radius:3px;}
+.rm-item{position:relative;padding:8px 0 20px 22px;}
+.rm-dot{position:absolute;left:-29px;top:10px;width:20px;height:20px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);font-size:.68rem;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.rm-item:nth-child(2) .rm-dot{background:var(--yellow);}
+.rm-item:nth-child(3) .rm-dot{background:var(--green);}
+.rm-item:nth-child(4) .rm-dot{background:var(--blue);}
+.rm-item:nth-child(5) .rm-dot{background:var(--purple);}
+.rm-item:nth-child(6) .rm-dot{background:var(--pink);}
+.rm-item h4{font-size:.97rem;font-weight:800;}
+.rm-item p{font-size:.85rem;color:var(--muted);margin-top:2px;}
+
+/* ─── TENSE GRID ─── */
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(185px,1fr));gap:12px;margin:14px 0;}
+.tc{background:var(--card2);border-radius:12px;padding:14px;border-top:3px solid var(--purple);}
+.tc.past{border-color:var(--accent);}
+.tc.present{border-color:var(--green);}
+.tc.future{border-color:var(--blue);}
+.tc h4{font-size:.92rem;font-weight:800;margin-bottom:4px;}
+.tc p{font-size:.8rem;color:var(--muted);}
+.tc .eg{font-size:.8rem;margin-top:6px;}
+
+/* ─── QUIZ ─── */
+.quiz-q{background:var(--card2);border-radius:14px;padding:18px;margin:14px 0;border:1px solid rgba(255,255,255,.07);}
+.qnum{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent);margin-bottom:5px;}
+.qtxt{font-weight:700;font-size:.98rem;margin-bottom:4px;}
+.qhint{font-size:.83rem;color:var(--muted);margin-bottom:13px;}
+.qopts{display:flex;flex-wrap:wrap;gap:8px;}
+.qopt{padding:9px 18px;border-radius:10px;border:2px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text);cursor:pointer;font-family:'Nunito',sans-serif;font-weight:700;font-size:.88rem;transition:all .2s;text-align:left;}
+.qopt:hover:not(:disabled){border-color:var(--blue);color:var(--blue);background:rgba(76,201,240,.07);}
+.qopt.correct{border-color:var(--green)!important;background:rgba(6,214,160,.12)!important;color:var(--green)!important;}
+.qopt.wrong{border-color:var(--red)!important;background:rgba(239,35,60,.1)!important;color:var(--red)!important;}
+.qexpl{margin-top:13px;display:none;}
+.qexpl.show{display:block;}
+.qexpl-hd{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--yellow);margin-bottom:7px;}
+
+/* ─── SCORE ─── */
+.score-wrap{background:var(--card2);border-radius:var(--radius);padding:28px;text-align:center;margin-bottom:20px;display:none;}
+.score-wrap h3{font-family:'Baloo 2',cursive;font-size:1.5rem;margin-bottom:6px;}
+.score-num{font-size:3.2rem;font-weight:800;background:linear-gradient(90deg,var(--green),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.retry-btn{margin-top:14px;padding:10px 28px;background:var(--accent);color:#fff;border:none;border-radius:50px;font-family:'Nunito',sans-serif;font-weight:800;font-size:.97rem;cursor:pointer;}
+.prog-txt{color:var(--accent);font-weight:700;margin-bottom:18px;}
+
+/* ─── MEMORY SCIENCE CARDS ─── */
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:16px 0;}
+.ms-card{background:var(--card2);border-radius:14px;padding:18px;border-top:3px solid var(--blue);}
+.ms-card:nth-child(2){border-color:var(--green);}
+.ms-card:nth-child(3){border-color:var(--yellow);}
+.ms-card:nth-child(4){border-color:var(--purple);}
+.ms-card:nth-child(5){border-color:var(--pink);}
+.ms-card:nth-child(6){border-color:var(--accent);}
+.ms-card .ms-icon{font-size:1.8rem;margin-bottom:8px;}
+.ms-card h4{font-size:.97rem;font-weight:800;margin-bottom:5px;}
+.ms-card p{font-size:.82rem;color:var(--muted);line-height:1.6;}
+
+/* ─── ONE-LINE RULES GRID ─── */
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin:14px 0;}
+.rule-card{background:var(--card2);border-radius:12px;padding:14px 16px;border-left:3px solid var(--accent);}
+.rule-card:nth-child(even){border-color:var(--green);}
+.rule-card .rule-tag{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--accent);margin-bottom:4px;}
+.rule-card:nth-child(even) .rule-tag{color:var(--green);}
+.rule-card p{font-size:.88rem;line-height:1.55;}
+
+/* ─── SCROLL BAR ─── */
+.scroll-bar{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--yellow));z-index:999;transition:width .1s;}
+
+@media(max-width:600px){
+  .card{padding:16px;}
+  .hero{padding:38px 14px 28px;}
+  .chip{min-width:58px;}
+}
+</style>
+</head>
+<body>
+<div class="scroll-bar" id="scrollBar"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div style="margin-bottom:10px;"><span class="version-tag">v3.0 — Human Upgrade 🧠</span></div>
+  <h1>🇬🇧 English Seekho — Zero to Hero!</h1>
+  <p>Yaar, ab sirf rules nahi — <strong style="color:var(--yellow)">brain science</strong> aur <strong style="color:var(--accent)">memory hacks</strong> se seekhenge! 0 English wala bhi SMART ban jaayega! 🔥</p>
+  <div class="badge-row">
+    <span class="badge">🧠 Memory Science</span>
+    <span class="badge">⚡ One-Line Rules</span>
+    <span class="badge">🔬 Feynman Method</span>
+    <span class="badge">🃏 Spaced Repetition</span>
+    <span class="badge">🎯 Super Quiz</span>
+    <span class="badge">🗺️ Roadmap</span>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div class="tabs">
+    <button class="tab active" onclick="show('roadmap',this)">🗺️ Roadmap</button>
+    <button class="tab" onclick="show('memory',this)">🧠 Memory Science</button>
+    <button class="tab" onclick="show('basics',this)">🔤 Basics</button>
+    <button class="tab" onclick="show('tenses',this)">⏰ Tenses</button>
+    <button class="tab" onclick="show('verbs',this)">⚡ Verbs</button>
+    <button class="tab" onclick="show('active',this)">🔄 Active/Passive</button>
+    <button class="tab" onclick="show('sentence',this)">✍️ Sentence</button>
+    <button class="tab" onclick="show('oneline',this)">📌 One-Line Rules</button>
+    <button class="tab" onclick="show('vocab',this)">📖 Vocab</button>
+    <button class="tab" onclick="show('quiz',this)">🎯 Quiz</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════ ROADMAP ══════════ -->
+<div class="section active" id="roadmap">
+  <div class="card purple">
+    <h2>🗺️ Master Roadmap — Ground Zero to Pro</h2>
+    <p style="color:var(--muted);margin-bottom:18px;">Har step ek building block hai. Skip mat karna yaar — neeche wala pakka toh upar wala automatic!</p>
+    <div class="roadmap">
+      <div class="rm-item"><div class="rm-dot">1</div><h4>🧠 Memory Science — Pehle Brain samjho!</h4><p>Sikhne se pehle — brain kaise kaam karta hai wo samjho. Ye tab use aayega!</p></div>
+      <div class="rm-item"><div class="rm-dot">2</div><h4>🔤 Parts of Speech — 8 Yaaron ki Pehchaan</h4><p>Noun, Pronoun, Verb, Adjective, Adverb, Preposition, Conjunction, Interjection</p></div>
+      <div class="rm-item"><div class="rm-dot">3</div><h4>⏰ Tenses — 12 Time Machines</h4><p>Past / Present / Future × Simple / Continuous / Perfect / Perfect Continuous</p></div>
+      <div class="rm-item"><div class="rm-dot">4</div><h4>⚡ Verbs — Sentence ka Engine</h4><p>V1–V5 forms, Regular vs Irregular, Modal Verbs</p></div>
+      <div class="rm-item"><div class="rm-dot">5</div><h4>✍️ Sentence Structure + Active/Passive</h4><p>SVOMPT formula, 3 sentence types, Active ↔ Passive conversion</p></div>
+      <div class="rm-item"><div class="rm-dot">6</div><h4>🗣️ Daily Practice — 5×30 Challenge</h4><p>5 sentences roz × 30 din = 150 sentences = SOLID foundation!</p></div>
+    </div>
+  </div>
+  <div class="card yellow">
+    <h2>💡 3 Golden Rules — Tatoo kar lo!</h2>
+    <div class="trick"><div class="trick-label">Rule #1 — Output rule</div><strong>Sirf padhna kaafi nahi</strong> — likhna aur bolna zaroori hai. Input 20%, Output 80% karo!</div>
+    <div class="trick"><div class="trick-label">Rule #2 — Hindi translate rule</div>"I am eating" ko "Main kha raha hun" mein translate <strong>mat</strong> karo mentally — directly feel karo!</div>
+    <div class="trick"><div class="trick-label">Rule #3 — Mistake = Progress</div>Galti hoti hai toh samjho ki <strong>brain kuch naya seekh raha hai!</strong> Galti se daro mat — celebrate karo! 🎉</div>
+  </div>
+</div>
+
+<!-- ══════════ MEMORY SCIENCE ══════════ -->
+<div class="section" id="memory">
+  <div class="card blue">
+    <h2>🧠 Memory Science — Brain kaise yaad karta hai?</h2>
+    <p style="color:var(--muted);margin-bottom:16px;">Yaar, agar tu ye samajh gaya toh English sikhna 3x fast ho jaayega. World ke best memory champions aur scientists ne prove kiya hai! 🔬</p>
+    <div class="ms-grid">
+      <div class="ms-card"><div class="ms-icon">🔁</div><h4>Spaced Repetition</h4><p>Ek baar raat bhar padho = bhool jaao. <strong>Thodi thodi baar baar padho</strong> = hamesha yaad! Day 1 → Day 3 → Day 7 → Day 14. Brain "repeat signal" pe encode karta hai!</p></div>
+      <div class="ms-card"><div class="ms-icon">🎭</div><h4>Feynman Technique</h4><p>Jo seekha use ek <strong>5 saal ke bacche ko samjhao</strong> apni awaaz mein. Simple explain kar paoge? Toh pakka yaad! Nahi? Wapas padho — gap mila!</p></div>
+      <div class="ms-card"><div class="ms-icon">🏰</div><h4>Memory Palace</h4><p>Concepts ko apne <strong>ghar ke kamron mein rakho</strong> mentally. Jab bhule — ghar mein ghoom lo! Brain spatial memory se permanently store karta hai!</p></div>
+      <div class="ms-card"><div class="ms-icon">😂</div><h4>Funny = Forever</h4><p>Brain <strong>emotional + funny</strong> cheezein NEVER bhulta. Isliye boring rules pe silly story banao — hamesha yaad rahega! Science backed hai ye! 🔬</p></div>
+      <div class="ms-card"><div class="ms-icon">✍️</div><h4>Hand Writing Trick</h4><p><strong>Haath se likhna</strong> type karne se 40% zyada yaad rehta hai! Brain motor memory + visual memory dono use karta hai simultaneously!</p></div>
+      <div class="ms-card"><div class="ms-icon">🗣️</div><h4>Teach to Learn</h4><p>Jo seekha use kisi ko <strong>sikhaao</strong> — dost, mirror, ya khaali deewar ko! Teaching = brain ka deepest encoding method. Nobel Prize winner Feynman ki personal trick! 🏆</p></div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <h2>🃏 Spaced Repetition Schedule — Follow Karo!</h2>
+    <p style="color:var(--muted);margin-bottom:14px;">Yaar, ye Ebbinghaus ne 1885 mein discover kiya tha aur aaj bhi world ki best universities ye use karti hai! 🔬</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Kab padhoge</th><th>Kya karoge</th><th>Kyon?</th></tr>
+        <tr><td>📅 Day 1</td><td>Naya concept padhna — examples ke saath</td><td>First encoding</td></tr>
+        <tr><td>📅 Day 2</td><td>Bina dekhe recall karo — paper pe likhna</td><td>Brain "saves" again</td></tr>
+        <tr><td>📅 Day 5</td><td>Ek sentence banao us concept se</td><td>Active recall</td></tr>
+        <tr><td>📅 Day 12</td><td>Kisi ko explain karo (Feynman method)</td><td>Long-term encoding</td></tr>
+        <tr><td>📅 Day 30</td><td>Quiz khud se lo — bina notes ke</td><td>Permanent memory!</td></tr>
+      </table>
+    </div>
+    <div class="trick"><div class="trick-label">🧠 1-3-7-14 Formula</div>Koi bhi naya rule seekha? <strong>1 din baad, 3 din baad, 7 din baad, 14 din baad</strong> dubara dekho — sirf 5 min each time. Ye karo toh 90% yaad rahega forever! 🔥</div>
+  </div>
+
+  <div class="card">
+    <h2>🎭 Feynman Method — English ke liye</h2>
+    <div class="step"><div class="step-n">1</div><div class="step-b"><strong>Concept chuno</strong> — e.g. "Present Perfect Tense"</div></div>
+    <div class="step"><div class="step-n">2</div><div class="step-b"><strong>5 saal ke bacche ko samjhaao</strong> — "Dekh, jab Maine kuch kiya aur uska result abhi bhi hai, tab mein have + eaten bolte hai!"</div></div>
+    <div class="step"><div class="step-n">3</div><div class="step-b"><strong>Kahan atka?</strong> — jahan simple bhasha mein explain na ho sake, wahin gap hai. Wahi dobara padho!</div></div>
+    <div class="step"><div class="step-n">4</div><div class="step-b"><strong>Simpler karo</strong> — jab tak 8 saal ka baccha samjhe tab tak simplify karte jao!</div></div>
+    <div class="trick"><div class="trick-label">🧪 Daily Feynman Exercise</div>Har raat so jaane se pehle, ek grammar rule ko <strong>zor se bolna</strong> jaise tu apne chhote bhai ko samjha raha ho. 5 min. 30 din mein tujhe khud pata chalega ki tu English teacher ban sakta hai! 😎</div>
+  </div>
+
+  <div class="card yellow">
+    <h2>🏰 Memory Palace — Apna Ghar Use Karo!</h2>
+    <p style="color:var(--muted);margin-bottom:14px;">World memory champions ye technique use karte hai. Ab tu bhi karle!</p>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Ghar ki jagah</th><th>Concept assign karo</th><th>Memory hook</th></tr>
+        <tr><td>🚪 Main darwaza</td><td>Simple Present</td><td>Roz aaon jaoon = routine = darwaza!</td></tr>
+        <tr><td>🛋️ Hall / Drawing room</td><td>Present Continuous</td><td>Abhi hall mein ghum raha hun = ongoing!</td></tr>
+        <tr><td>🍳 Kitchen</td><td>Present Perfect</td><td>Kha chuka hun = kitchen mein kaam khatam!</td></tr>
+        <tr><td>🛏️ Bedroom</td><td>Simple Past</td><td>Kal raat soye the = past = bedroom!</td></tr>
+        <tr><td>🚿 Bathroom</td><td>Past Continuous</td><td>Naha raha tha jab phone aaya!</td></tr>
+        <tr><td>🏠 Terrace/Roof</td><td>Future Tense</td><td>Kal wahan jaaunga = future = upar dekho!</td></tr>
+        <tr><td>📚 Study room</td><td>Active Voice</td><td>Main padh raha hun = main karta hun = Active!</td></tr>
+        <tr><td>🪴 Garden</td><td>Passive Voice</td><td>Phool lagaaya gaya = kisi ne kiya par kaun?</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="card pink">
+    <h2>😂 Funny = Forever — Silly Story Trick</h2>
+    <p style="color:var(--muted);margin-bottom:14px;">Science prove karta hai — <strong>funny aur emotional cheezein brain bhulta hi nahi!</strong> Inhe padhte waqt haso, yaad rehega!</p>
+    <div class="super-trick">
+      <div style="height:8px;"></div>
+      <strong>🎭 Tenses ki Kahani — Ramu aur Aam</strong><br><br>
+      <strong>Simple Present:</strong> "Ramu EATS mangoes." — Ramu ki aam ki addiction hai, roz khata hai! 😅<br>
+      <strong>Present Continuous:</strong> "Ramu IS EATING mangoes." — Abhi bhi kha raha hai, baaz nahi aata!<br>
+      <strong>Present Perfect:</strong> "Ramu HAS EATEN 5 mangoes." — Kha chuka hai, pet bhar gaya, phir bhi khayega!<br>
+      <strong>Simple Past:</strong> "Ramu ATE 10 mangoes yesterday." — Kal itna khaya ki pet dard hua!<br>
+      <strong>Future:</strong> "Ramu WILL EAT mangoes tomorrow." — Pakka khayega, koi rok nahi sakta!<br><br>
+      Ek hi hero (Ramu), ek hi kaam (aam khaana) — sirf TIME badla! 🥭
+    </div>
+    <div class="super-trick">
+      <div style="height:8px;"></div>
+      <strong>🎭 Active vs Passive — Police Wali Kahani</strong><br><br>
+      <strong>Active:</strong> "The thief broke the window." — Chor hero hai, usne toda!<br>
+      <strong>Passive:</strong> "The window was broken." — Window hero hai, chor gum!<br><br>
+      Passive = Chor ka lawyer hai! "Window toot gayi..." 😂 kisi ne nahi toda apparently!<br>
+      Remember: <strong>Passive = Zimmedari hatao, object ko star banao!</strong>
+    </div>
+    <div class="super-trick">
+      <div style="height:8px;"></div>
+      <strong>🎵 Irregular Verbs Rap — Bol ke yaad karo!</strong><br><br>
+      <em style="color:var(--green);">"Go-went-gone, do-did-done! 🎤<br>
+      Run-ran-run, come-came-come!<br>
+      See-saw-seen, be-was-been!<br>
+      Take-took-taken, break-broke-broken!"</em><br><br>
+      Roz subah uthke ZORSE bol — 7 din mein hamesha ke liye yaad! 🔥
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ BASICS ══════════ -->
+<div class="section" id="basics">
+  <div class="card">
+    <h2>🔤 Parts of Speech — 8 Yaaron ki Team</h2>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Naam</th><th>Kaam</th><th>Example</th><th>One-Line Trick</th></tr>
+        <tr><td><span class="pill pa">Noun</span></td><td>Naam batata hai</td><td>Raju, School, Mango</td><td>"Na" se yaad karo → Na-am = Naam = Noun 😄</td></tr>
+        <tr><td><span class="pill pg">Pronoun</span></td><td>Noun ki jagah leta hai</td><td>He, She, They, It</td><td>Raju 100 baar bol ke thako, ya ek baar "He" bolo — Pro = Professional time-saver!</td></tr>
+        <tr><td><span class="pill pb">Verb</span></td><td>Action ya state</td><td>Run, Eat, Is, Love</td><td>Verb = V for Vroom 🚗 — engine! Bina engine gaadi nahi, bina verb sentence nahi!</td></tr>
+        <tr><td><span class="pill py">Adjective</span></td><td>Noun describe kare</td><td>Big, Red, Funny</td><td>Add karta hai info noun mein → Add+jective 🔧</td></tr>
+        <tr><td><span class="pill pp">Adverb</span></td><td>Verb/Adj describe kare</td><td>Quickly, Very, Always</td><td>Ad+verb = verb ka extra description! Mostly "-ly" pe khatam 🎯</td></tr>
+        <tr><td><span class="pill ppk">Preposition</span></td><td>Position/relation batae</td><td>In, On, At, Under</td><td>Pre + Position = noun se pehle position batao! "Book is ON the table." 📚</td></tr>
+        <tr><td><span class="pill pa">Conjunction</span></td><td>Cheezein jodata hai</td><td>And, But, Because</td><td>Con = Connect! Train ka junction jaise 2 cheez jodata hai 🚂</td></tr>
+        <tr><td><span class="pill pg">Interjection</span></td><td>Sudden emotion</td><td>Wow!, Oops!, Yay!</td><td>Dil se nikalta hai — koi grammar nahi chahiye. Bas feel karo! ❤️</td></tr>
+      </table>
+    </div>
+    <div class="trick"><div class="trick-label">🧠 FANBOYS — Conjunctions Forever Yaad!</div><strong>F</strong>or · <strong>A</strong>nd · <strong>N</strong>or · <strong>B</strong>ut · <strong>O</strong>r · <strong>Y</strong>et · <strong>S</strong>o = <strong>FANBOYS</strong> 🎸 — Ye 7 coordinating conjunctions hai. FANBOYS bolte hi sab yaad aajate hai!</div>
+    <div class="trick"><div class="trick-label">🧠 NAPPVACI — Parts of Speech Yaad karo</div><strong>N</strong>oun · <strong>A</strong>djective · <strong>P</strong>ronoun · <strong>P</strong>reposition · <strong>V</strong>erb · <strong>A</strong>dverb · <strong>C</strong>onjunction · <strong>I</strong>nterjection = <strong>NAPPVACI</strong> — "Nappy wala CI" 😂</div>
+
+    <h3>🔬 Sentence X-Ray</h3>
+    <div class="breakdown">
+      <div class="sent">"The extremely funny dog runs very quickly in the park daily."</div>
+      <div class="bd-row">
+        <div class="chip c-help"><span class="lbl">Article</span><span class="wd">The</span></div>
+        <div class="chip c-adj"><span class="lbl">Adverb</span><span class="wd">extremely</span></div>
+        <div class="chip c-adj"><span class="lbl">Adjective</span><span class="wd">funny</span></div>
+        <div class="chip c-sub"><span class="lbl">Noun (S)</span><span class="wd">dog</span></div>
+        <div class="chip c-v"><span class="lbl">Verb V5</span><span class="wd">runs</span></div>
+        <div class="chip c-adj"><span class="lbl">Adverb</span><span class="wd">very</span></div>
+        <div class="chip c-man"><span class="lbl">Adverb</span><span class="wd">quickly</span></div>
+        <div class="chip c-help"><span class="lbl">Preposition</span><span class="wd">in</span></div>
+        <div class="chip c-pl"><span class="lbl">Noun</span><span class="wd">park</span></div>
+        <div class="chip c-time"><span class="lbl">Adverb</span><span class="wd">daily</span></div>
+      </div>
+      <div class="bd-note"><strong>The</strong>=Article(specific dog) · <strong>extremely</strong>=Adverb(funny ko modify karta hai) · <strong>funny</strong>=Adjective(dog ko describe) · <strong>dog</strong>=Noun(Subject—kaun daud raha?) · <strong>runs</strong>=Verb V5(dog=He/She/It → +s) · <strong>very</strong>=Adverb(quickly ko aur badhata hai) · <strong>quickly</strong>=Adverb(-ly, runs describe karta hai) · <strong>in</strong>=Preposition(location batata hai) · <strong>park</strong>=Noun(preposition ka object) · <strong>daily</strong>=Adverb(time/frequency)</div>
+    </div>
+  </div>
+
+  <div class="card green">
+    <h2>📍 Articles — A, An, The</h2>
+    <div class="trick"><div class="trick-label">⚡ Sound Rule — Spelling ka nahi Sound ka dekho!</div>
+      <strong>A</strong> = consonant sound se shuru | <strong>An</strong> = vowel sound (A,E,I,O,U) se shuru<br>
+      ⚠️ "An hour" — 'H' silent hai, sound "our" (vowel) → An ✅<br>
+      ⚠️ "A university" — sound "you-ni" (consonant 'y') → A ✅<br>
+      ⚠️ "An MBA" — M ka sound "em" (vowel 'e') → An ✅
+    </div>
+    <div class="oneline"><span class="oneline-label">📌 One-liner — The ka secret</span><strong>The</strong> = specific/already known cheez. Pehli baar koi bhi cheez → A/An. Doosri baar same cheez → The! "I saw <strong>a</strong> dog. <strong>The</strong> dog was brown."</div>
+    <div class="breakdown">
+      <div class="sent">"An honest officer joined a university for an MBA degree."</div>
+      <div class="bd-row">
+        <div class="chip c-help"><span class="lbl">Article</span><span class="wd">An ✅</span></div>
+        <div class="chip c-adj"><span class="lbl">Adjective</span><span class="wd">honest</span></div>
+        <div class="chip c-sub"><span class="lbl">Noun (S)</span><span class="wd">officer</span></div>
+        <div class="chip c-v"><span class="lbl">Verb V2</span><span class="wd">joined</span></div>
+        <div class="chip c-help"><span class="lbl">Article</span><span class="wd">a ✅</span></div>
+        <div class="chip c-obj"><span class="lbl">Noun (O)</span><span class="wd">university</span></div>
+        <div class="chip c-help"><span class="lbl">Article</span><span class="wd">an ✅</span></div>
+        <div class="chip c-adj"><span class="lbl">Noun</span><span class="wd">MBA degree</span></div>
+      </div>
+      <div class="bd-note"><strong>An honest</strong>: 'h' silent → vowel sound 'o' → An ✅ | <strong>a university</strong>: sound 'you' (consonant) → A ✅ | <strong>an MBA</strong>: M padhte hai "em" → vowel 'e' sound → An ✅ | <strong>joined</strong>=V2 Simple Past | Rule: SOUND dekho, SPELLING nahi! 🎯</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TENSES ══════════ -->
+<div class="section" id="tenses">
+  <div class="card blue">
+    <h2>⏰ Tenses — 12 Time Machines</h2>
+    <div class="formula">3 Times (Past/Present/Future) × 4 Forms = 12 Tenses 🎯</div>
+    <div class="tg">
+      <div class="tc past"><h4>⬅️ Past</h4><p>Ho chuka hai</p><div class="eg">I ate.</div></div>
+      <div class="tc present"><h4>🟢 Present</h4><p>Abhi ho raha hai</p><div class="eg">I eat / I am eating.</div></div>
+      <div class="tc future"><h4>➡️ Future</h4><p>Hoga</p><div class="eg">I will eat.</div></div>
+    </div>
+    <div class="science-box">
+      <div style="height:8px;"></div>
+      <strong>🧠 MEGA Pattern — Ye ek trick se 12 tenses!</strong><br><br>
+      <table style="font-size:.88rem;"><tr><th>Form</th><th>Present</th><th>Past</th><th>Future</th></tr>
+      <tr><td>Simple</td><td>eat/eats</td><td>ate</td><td>will eat</td></tr>
+      <tr><td>Continuous</td><td><span style="color:var(--blue)">is</span> eat<span style="color:var(--green)">ing</span></td><td><span style="color:var(--blue)">was</span> eat<span style="color:var(--green)">ing</span></td><td>will <span style="color:var(--blue)">be</span> eat<span style="color:var(--green)">ing</span></td></tr>
+      <tr><td>Perfect</td><td><span style="color:var(--blue)">has</span> eat<span style="color:var(--green)">en</span></td><td><span style="color:var(--blue)">had</span> eat<span style="color:var(--green)">en</span></td><td>will <span style="color:var(--blue)">have</span> eat<span style="color:var(--green)">en</span></td></tr>
+      <tr><td>Perf. Cont.</td><td><span style="color:var(--blue)">has been</span> eat<span style="color:var(--green)">ing</span></td><td><span style="color:var(--blue)">had been</span> eat<span style="color:var(--green)">ing</span></td><td>will <span style="color:var(--blue)">have been</span> eat<span style="color:var(--green)">ing</span></td></tr></table><br>
+      🔵 Blue = helping verb changes (per tense) | 🟢 Green = main verb form stays same per row!
+    </div>
+  </div>
+
+  <!-- PRESENT -->
+  <div class="card green">
+    <h2>🟢 Present Tenses — Chaaronn</h2>
+
+    <h3>1️⃣ Simple Present</h3>
+    <div class="oneline"><span class="oneline-label">📌 One-liner</span>Routine / Habit / Universal truth ke liye — "Suraj ugta hai" wala feel!</div>
+    <div class="formula">Subject + V1(+s/es for He/She/It)</div>
+    <div class="breakdown">
+      <div class="sent">"My mother cooks delicious food at home every evening."</div>
+      <div class="bd-row">
+        <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">My mother</span></div>
+        <div class="chip c-v"><span class="lbl">Verb V5 ✅</span><span class="wd">cooks</span></div>
+        <div class="chip c-adj"><span class="lbl">Adjective</span><span class="wd">delicious</span></div>
+        <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">food</span></div>
+        <div class="chip c-pl"><span class="lbl">Place</span><span class="wd">at home</span></div>
+        <div class="chip c-time"><span class="lbl">Time ⭐</span><span class="wd">every evening</span></div>
+      </div>
+      <div class="bd-note"><strong>My mother</strong> = She = 3rd person singular → cook+<strong>s</strong> = V5 ✅ | <strong>delicious</strong> = Adjective (food describe karta hai) | <strong>at home</strong> = Prepositional phrase (Place) | <strong>every evening</strong> = Simple Present ka clue word (routine!) 🎯</div>
+    </div>
+    <div class="trick"><div class="trick-label">🧠 s/es Rule</div>He/She/It → eat<strong>s</strong> · go<strong>es</strong> · do<strong>es</strong> · consonant+y → stud<strong>ies</strong> · wash<strong>es</strong> · teach<strong>es</strong></div>
+
+    <h3>2️⃣ Present Continuous</h3>
+    <div class="oneline"><span class="oneline-label">📌 One-liner</span>"Right now" ya "Look!" dekha? → Present Continuous use karo. "-ing = ongo-ing"!</div>
+    <div class="formula">Subject + am/is/are + V-ing + Object</div>
+    <div class="breakdown">
+      <div class="sent">"Look! The children are playing cricket noisily in the field right now."</div>
+      <div class="bd-row">
+        <div class="chip c-help"><span class="lbl">Interjection</span><span class="wd">Look!</span></div>
+        <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">The children</span></div>
+        <div class="chip c-help"><span class="lbl">Helping V ✅</span><span class="wd">are</span></div>
+        <div class="chip c-v"><span class="lbl">V-ing ✅</span><span class="wd">playing</span></div>
+        <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">cricket</span></div>
+        <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">noisily</span></div>
+        <div class="chip c-pl"><span class="lbl">Place</span><span class="wd">in the field</span></div>
+        <div class="chip c-time"><span class="lbl">Time ⭐</span><span class="wd">right now</span></div>
+      </div>
+      <div class="bd-note"><strong>Look!</strong> = Interjection (sudden attention!) | <strong>are</strong> = children (plural) → are (not is!) | <strong>playing</strong> = V-ing form | <strong>noisily</strong> = Adverb manner (-ly) | <strong>in the field</strong> = Prepositional phrase (Place) | <strong>right now</strong> + "Look!" = Present Continuous ka double clue! 🎯</div>
+    </div>
+
+    <h3>3️⃣ Present Perfect</h3>
+    <div class="oneline"><span class="oneline-label">📌 One-liner</span>"Chuka/Chuki/Chuke" Hindi mein aaye → have/has + V3. Result abhi feel ho raha hai!</div>
+    <div class="formula">Subject + have/has + V3</div>
+    <div class="breakdown">
+      <div class="sent">"She has just finished her project successfully."</div>
+      <div class="bd-row">
+        <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">She</span></div>
+        <div class="chip c-help"><span class="lbl">Helping V ✅</span><span class="wd">has</span></div>
+        <div class="chip c-adj"><span class="lbl">Adverb ⭐</span><span class="wd">just</span></div>
+        <div class="chip c-v"><span class="lbl">Verb V3 ✅</span><span class="wd">finished</span></div>
+        <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">her project</span></div>
+        <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">successfully</span></div>
+      </div>
+      <div class="bd-note"><strong>has</strong> = She (3rd singular) → has (not have!) | <strong>just</strong> = Present Perfect ka clue word (abhi abhi hua!) | <strong>finished</strong> = V3 of finish (regular → +ed) | <strong>successfully</strong> = Adverb manner (-ly) | Result: project khatam! Wo khush hai ab! 😊</div>
+    </div>
+
+    <h3>4️⃣ Present Perfect Continuous</h3>
+    <div class="oneline"><span class="oneline-label">📌 One-liner</span>"2 ghante SE padh raha hun" → se = for/since → have/has been + V-ing. Abhi bhi chal raha!</div>
+    <div class="formula">Subject + have/has been + V-ing + for/since</div>
+    <div class="breakdown">
+      <div class="sent">"They have been practicing English grammar seriously for six months."</div>
+      <div class="bd-row">
+        <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">They</span></div>
+        <div class="chip c-help"><span class="lbl">Helping V ✅</span><span class="wd">have been</span></div>
+        <div class="chip c-v"><span class="lbl">V-ing ✅</span><span class="wd">practicing</span></div>
+        <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">English grammar</span></div>
+        <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">seriously</span></div>
+        <div class="chip c-time"><span class="lbl">Duration ⭐</span><span class="wd">for six months</span></div>
+      </div>
+      <div class="bd-note"><strong>have been</strong> = They (plural) → have been (not has been!) | <strong>practicing</strong> = V-ing form (practice + ing) | <strong>seriously</strong> = Adverb manner | <strong>for six months</strong> = FOR + duration → started 6 months ago, STILL going! | SINCE = specific starting point (since morning/since 2020) 🎯</div>
+    </div>
+  </div>
+
+  <!-- PAST -->
+  <div class="card">
+    <h2>⬅️ Past Tenses — Chaaronn</h2>
+
+    <h3>1️⃣ Simple Past</h3>
+    <div class="oneline"><span class="oneline-label">📌 One-liner</span>"Yesterday/ago/last" dekho → Simple Past. Clear past moment. V2 use karo!</div>
+    <div class="formula">Subject + V2 + Object</div>
+    <div class="breakdown">
+      <div class="sent">"Ramu ate five mangoes greedily at home yesterday evening."</div>
+      <div class="bd-row">
+        <div class="chip c-sub"><span class="lbl">S</span><span class="wd">Ramu</span></div>
+        <div class="chip c-v"><span class="lbl">Verb V2 ✅</span><span class="wd">ate</span></div>
+        <div class="chip c-adj"><span class="lbl">Num+Adj</span><span class="wd">five</span></div>
+        <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">mangoes</span></div>
+        <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">greedily</span></div>
+        <div class="chip c-pl"><span class="lbl">Place</span><span class="wd">at home</span></div>
+        <div class="chip c-time"><span class="lbl">Time ⭐</span><span class="wd">yesterday evening</span></div>
+      </div>
+      <div class="bd-note"><strong>ate</strong> = eat ka V2 (irregular!) | <strong>five</strong> = Numeral Adjective (quantifying mangoes) | <strong>greedily</strong> = Adverb manner (-ly) | <strong>at home</strong> = Preposition + Noun = Place phrase | <strong>yesterday evening</strong> = Simple Past ka crystal clear clue ⭐ | SVOMPT order: Subject→V2→Object→Manner→Place→Time ✅</div>
+    </div>
+
+    <h3>2️⃣ Past Continuous</h3>
+    <div class="oneline"><span class="oneline-label">📌 One-liner</span>"Kha raha tha JABI phone aaya" — background action + interruption = Past Continuous + Simple Past!</div>
+    <div class="formula">Subject + was/were + V-ing</div>
+    <div class="breakdown">
+      <div class="sent">"She was studying quietly in her room when the lights went off."</div>
+      <div class="bd-row">
+        <div class="chip c-sub"><span class="lbl">S</span><span class="wd">She</span></div>
+        <div class="chip c-help"><span class="lbl">Helping V ✅</span><span class="wd">was</span></div>
+        <div class="chip c-v"><span class="lbl">V-ing ✅</span><span class="wd">studying</span></div>
+        <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">quietly</span></div>
+        <div class="chip c-pl"><span class="lbl">Place</span><span class="wd">in her room</span></div>
+        <div class="chip c-conj"><span class="lbl">Conjunction</span><span class="wd">when</span></div>
+        <div class="chip c-time"><span class="lbl">Interruption ⭐</span><span class="wd">lights went off</span></div>
+      </div>
+      <div class="bd-note"><strong>was</strong> = She (singular) → was (were = plural!) | <strong>studying</strong> = study + ing | <strong>quietly</strong> = Adverb manner (-ly) | <strong>when + lights went off</strong> = Simple Past interruption (went = go ka V2) | Classic combo: PAST CONTINUOUS (background) + WHEN + SIMPLE PAST (interruption) 🎯</div>
+    </div>
+
+    <h3>3️⃣ Past Perfect</h3>
+    <div class="oneline"><span class="oneline-label">📌 One-liner</span>"2 past events mein jo PEHLE hua" → had + V3. Timeline: ✅ had+V3 → ✅ V2. Pehle wala had!</div>
+    <div class="formula">Subject + had + V3 (before the other past event)</div>
+    <div class="breakdown">
+      <div class="sent">"By the time I arrived at the station, the train had already left."</div>
+      <div class="bd-row">
+        <div class="chip c-time"><span class="lbl">Time clause</span><span class="wd">By the time I arrived</span></div>
+        <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">the train</span></div>
+        <div class="chip c-help"><span class="lbl">Helping V ✅</span><span class="wd">had</span></div>
+        <div class="chip c-adj"><span class="lbl">Adverb ⭐</span><span class="wd">already</span></div>
+        <div class="chip c-v"><span class="lbl">Verb V3 ✅</span><span class="wd">left</span></div>
+      </div>
+      <div class="bd-note"><strong>arrived</strong> = Simple Past (main pahuncha — ye baad mein hua) | <strong>had left</strong> = Past Perfect (train pehle gayi — ye pehle hua!) | <strong>had</strong> = sabke liye same! (I/he/she/they/the train — sab had!) | <strong>already</strong> = Past Perfect ka hint word | <strong>left</strong> = leave ka V3 (leave→left→left) | Rule: 2 past events → pehle wala = had + V3 🏆</div>
+    </div>
+  </div>
+
+  <!-- FUTURE + CHEAT SHEET -->
+  <div class="card blue">
+    <h2>➡️ Future Tenses + Master Cheat Sheet</h2>
+
+    <h3>1️⃣ Simple Future</h3>
+    <div class="formula">Subject + will + V1</div>
+    <div class="breakdown">
+      <div class="sent">"I will definitely complete this English course successfully next month."</div>
+      <div class="bd-row">
+        <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">I</span></div>
+        <div class="chip c-help"><span class="lbl">Modal ✅</span><span class="wd">will</span></div>
+        <div class="chip c-adj"><span class="lbl">Adverb</span><span class="wd">definitely</span></div>
+        <div class="chip c-v"><span class="lbl">Verb V1 ✅</span><span class="wd">complete</span></div>
+        <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">this course</span></div>
+        <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">successfully</span></div>
+        <div class="chip c-time"><span class="lbl">Time ⭐</span><span class="wd">next month</span></div>
+      </div>
+      <div class="bd-note"><strong>will</strong> = Modal — sabke liye same, badlata nahi (I will / She will / They will — sab same!) | <strong>complete</strong> = V1 (will ke baad hamesha V1 — "to" nahi!) | <strong>definitely</strong> = Adverb (confidence batata hai) | <strong>next month</strong> = Future ka classic clue! 🎯</div>
+    </div>
+
+    <div class="tbl-wrap" style="margin-top:18px;">
+      <table>
+        <tr><th>Tense</th><th>Formula</th><th>Hindi Clue</th><th>Clue Words</th></tr>
+        <tr><td>Simple Present</td><td>V1/V1s</td><td>karta hai</td><td>always, every day, usually</td></tr>
+        <tr><td>Pres. Continuous</td><td>is/am/are + Ving</td><td>kha raha hai</td><td>now, right now, look!</td></tr>
+        <tr><td>Pres. Perfect</td><td>has/have + V3</td><td>kha chuka hai</td><td>just, already, yet, ever</td></tr>
+        <tr><td>Pres. Perf. Cont.</td><td>has/have been + Ving</td><td>se kha raha hai</td><td>for, since (still going)</td></tr>
+        <tr><td>Simple Past</td><td>V2</td><td>khaya</td><td>yesterday, ago, last night</td></tr>
+        <tr><td>Past Continuous</td><td>was/were + Ving</td><td>kha raha tha</td><td>when + interruption</td></tr>
+        <tr><td>Past Perfect</td><td>had + V3</td><td>kha chuka tha</td><td>before, by the time</td></tr>
+        <tr><td>Past Perf. Cont.</td><td>had been + Ving</td><td>se kha raha tha</td><td>for/since (past)</td></tr>
+        <tr><td>Simple Future</td><td>will + V1</td><td>khaayega</td><td>tomorrow, next week</td></tr>
+        <tr><td>Future Continuous</td><td>will be + Ving</td><td>kha raha hoga</td><td>at 5pm tomorrow</td></tr>
+        <tr><td>Future Perfect</td><td>will have + V3</td><td>kha chuka hoga</td><td>by + future time</td></tr>
+        <tr><td>Future Perf. Cont.</td><td>will have been + Ving</td><td>se kha raha hoga</td><td>for + future deadline</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ VERBS ══════════ -->
+<div class="section" id="verbs">
+  <div class="card">
+    <h2>⚡ Verbs — Sentence ka Engine!</h2>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Form</th><th>Name</th><th>Use kahan?</th><th>"Go"</th><th>"Eat"</th><th>"Write"</th></tr>
+        <tr><td><span class="pill pa">V1</span></td><td>Base</td><td>Present / Future / Modal ke baad</td><td>Go</td><td>Eat</td><td>Write</td></tr>
+        <tr><td><span class="pill pg">V2</span></td><td>Past Simple</td><td>Simple Past</td><td>Went</td><td>Ate</td><td>Wrote</td></tr>
+        <tr><td><span class="pill pb">V3</span></td><td>Past Participle</td><td>Perfect tenses + Passive</td><td>Gone</td><td>Eaten</td><td>Written</td></tr>
+        <tr><td><span class="pill py">V-ing</span></td><td>Present Participle</td><td>Continuous tenses</td><td>Going</td><td>Eating</td><td>Writing</td></tr>
+        <tr><td><span class="pill pp">V5</span></td><td>3rd Person Singular</td><td>Simple Present (He/She/It)</td><td>Goes</td><td>Eats</td><td>Writes</td></tr>
+      </table>
+    </div>
+
+    <div class="science-box">
+      <div style="height:8px;"></div>
+      <strong>🎵 Irregular Verbs — Groups mein rap karke yaad karo!</strong><br><br>
+      <strong>Group 1 — Same-Same (V1=V2=V3):</strong><br>
+      <em style="color:var(--green);">Cut-Cut-Cut · Put-Put-Put · Let-Let-Let · Hit-Hit-Hit · Set-Set-Set · Hurt-Hurt-Hurt</em><br><br>
+      <strong>Group 2 — -ought wali family:</strong><br>
+      <em style="color:var(--blue);">Bring→Brought·Buy→Bought·Think→Thought·Teach→Taught·Catch→Caught·Seek→Sought</em><br><br>
+      <strong>Group 3 — -ept wali family:</strong><br>
+      <em style="color:var(--yellow);">Keep→Kept·Sleep→Slept·Sweep→Swept·Weep→Wept·Creep→Crept·Feel→Felt·Deal→Dealt</em><br><br>
+      <strong>Group 4 — Vowel change (i→a→u pattern):</strong><br>
+      <em style="color:var(--pink);">Swim→Swam→Swum·Ring→Rang→Rung·Sing→Sang→Sung·Drink→Drank→Drunk·Begin→Began→Begun</em><br><br>
+      <strong>Group 5 — ee → e:</strong><br>
+      <em style="color:var(--purple);">Feed→Fed·Lead→Led·Meet→Met·Bleed→Bled·Speed→Sped</em>
+    </div>
+
+    <div class="trick"><div class="trick-label">🧠 Top 15 Must-Know Irregulars</div>
+      <div class="tbl-wrap"><table>
+        <tr><th>V1</th><th>V2</th><th>V3</th><th>V1</th><th>V2</th><th>V3</th></tr>
+        <tr><td>Go</td><td>Went</td><td>Gone</td><td>Come</td><td>Came</td><td>Come</td></tr>
+        <tr><td>Eat</td><td>Ate</td><td>Eaten</td><td>See</td><td>Saw</td><td>Seen</td></tr>
+        <tr><td>Write</td><td>Wrote</td><td>Written</td><td>Take</td><td>Took</td><td>Taken</td></tr>
+        <tr><td>Give</td><td>Gave</td><td>Given</td><td>Do</td><td>Did</td><td>Done</td></tr>
+        <tr><td>Have</td><td>Had</td><td>Had</td><td>Make</td><td>Made</td><td>Made</td></tr>
+        <tr><td>Know</td><td>Knew</td><td>Known</td><td>Think</td><td>Thought</td><td>Thought</td></tr>
+        <tr><td>Say</td><td>Said</td><td>Said</td><td>Get</td><td>Got</td><td>Got</td></tr>
+        <tr><td>Run</td><td>Ran</td><td>Run</td><td>Buy</td><td>Bought</td><td>Bought</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <h2>🤝 Modal Verbs — Attitude wale!</h2>
+    <div class="oneline"><span class="oneline-label">📌 One-liner</span>Modal ke baad HAMESHA V1 (bare infinitive) — "to" kabhi nahi! "Can go ✅, Can to go ❌"</div>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Modal</th><th>Matlab</th><th>Hindi feel</th><th>Example</th></tr>
+        <tr><td>Can</td><td>Ability</td><td>Kar sakta hai</td><td>I can speak English now.</td></tr>
+        <tr><td>Could</td><td>Past ability / polite</td><td>Kar sakta tha / please</td><td>Could you help me?</td></tr>
+        <tr><td>Will</td><td>Future / determination</td><td>Karunga / zaroori</td><td>I will master English!</td></tr>
+        <tr><td>Would</td><td>Polite / conditional</td><td>Karta / karta agar</td><td>Would you like some tea?</td></tr>
+        <tr><td>Should</td><td>Advice</td><td>Karna chahiye</td><td>You should practice daily.</td></tr>
+        <tr><td>Must</td><td>Strong obligation</td><td>Karna hi padega!</td><td>You must wear a helmet.</td></tr>
+        <tr><td>May</td><td>Permission / possibility</td><td>Kar sakta hai (formal)</td><td>May I come in, sir?</td></tr>
+        <tr><td>Might</td><td>Weak possibility</td><td>Shayad</td><td>It might rain tonight.</td></tr>
+      </table>
+    </div>
+    <div class="breakdown">
+      <div class="sent">"You should definitely study English seriously every single day."</div>
+      <div class="bd-row">
+        <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">You</span></div>
+        <div class="chip c-help"><span class="lbl">Modal ✅</span><span class="wd">should</span></div>
+        <div class="chip c-adj"><span class="lbl">Adverb</span><span class="wd">definitely</span></div>
+        <div class="chip c-v"><span class="lbl">V1 ✅</span><span class="wd">study</span></div>
+        <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">English</span></div>
+        <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">seriously</span></div>
+        <div class="chip c-time"><span class="lbl">Time</span><span class="wd">every single day</span></div>
+      </div>
+      <div class="bd-note"><strong>should</strong> = Modal (advice) | <strong>study</strong> = V1 bare infinitive (Modal ke baad "to" nahi!) | <strong>definitely</strong> = Adverb (sentence strengthen karta hai) | <strong>seriously</strong> = Adverb manner (-ly) | <strong>every single day</strong> = Time expression (Simple Present pattern but modal se modified) 🎯</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ACTIVE PASSIVE ══════════ -->
+<div class="section" id="active">
+  <div class="card pink">
+    <h2>🔄 Active vs Passive Voice</h2>
+    <div class="oneline"><span class="oneline-label">📌 One-liner</span>Active = Subject kaam karta hai. Passive = Object star hai, subject ya to gum hai ya "by" ke baad chhup hai!</div>
+
+    <div class="breakdown">
+      <div class="sent">ACTIVE: "The chef cooked delicious biryani carefully in the kitchen yesterday."</div>
+      <div class="bd-row">
+        <div class="chip c-sub"><span class="lbl">Doer (S)</span><span class="wd">The chef</span></div>
+        <div class="chip c-v"><span class="lbl">Verb V2</span><span class="wd">cooked</span></div>
+        <div class="chip c-adj"><span class="lbl">Adjective</span><span class="wd">delicious</span></div>
+        <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">biryani</span></div>
+        <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">carefully</span></div>
+        <div class="chip c-pl"><span class="lbl">Place</span><span class="wd">in the kitchen</span></div>
+        <div class="chip c-time"><span class="lbl">Time</span><span class="wd">yesterday</span></div>
+      </div>
+      <div class="bd-note">Active mein <strong>The chef</strong> = doer = star of the show! Verb = V2 (Simple Past, yesterday) 🍳</div>
+    </div>
+
+    <div class="breakdown">
+      <div class="sent">PASSIVE: "Delicious biryani was cooked carefully in the kitchen yesterday by the chef."</div>
+      <div class="bd-row">
+        <div class="chip c-adj"><span class="lbl">Adjective</span><span class="wd">Delicious</span></div>
+        <div class="chip c-sub"><span class="lbl">New Subject ✅</span><span class="wd">biryani</span></div>
+        <div class="chip c-help"><span class="lbl">Passive V ✅</span><span class="wd">was</span></div>
+        <div class="chip c-v"><span class="lbl">V3 ✅</span><span class="wd">cooked</span></div>
+        <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">carefully</span></div>
+        <div class="chip c-pl"><span class="lbl">Place</span><span class="wd">in the kitchen</span></div>
+        <div class="chip c-time"><span class="lbl">Time</span><span class="wd">yesterday</span></div>
+        <div class="chip c-help"><span class="lbl">by + Agent</span><span class="wd">by the chef</span></div>
+      </div>
+      <div class="bd-note">Passive mein <strong>biryani</strong> = ab star! | <strong>was</strong> = Simple Past passive (singular noun → was) | <strong>cooked</strong> = V3 (HAMESHA passive mein V3!) | <strong>carefully, in the kitchen, yesterday</strong> = same position rehte hai manner/place/time! | <strong>by the chef</strong> = optional (agar zaroori nahi toh hata sakte) 🎯</div>
+    </div>
+
+    <div class="super-trick">
+      <div style="height:8px;"></div>
+      <strong>🔑 Universal Passive Recipe — 4 steps, kisi bhi sentence ke liye!</strong><br><br>
+      <div class="step"><div class="step-n">1</div><div class="step-b"><strong>Object ko subject ki seat pe bithao</strong> — "biryani" front pe aao!</div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-b"><strong>Tense ke hisaab se "be" verb lagao</strong> — Present→is/are | Past→was/were | Future→will be | Perfect→been</div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-b"><strong>HAMESHA V3 lagao</strong> — cooked, eaten, written, done (koi exception nahi!)</div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-b"><strong>"by + original doer" — optional hai!</strong> — Chef famous ho toh likho, unknown ho toh hata do!</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>📊 All Tenses — Passive Table</h2>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Tense</th><th>Active</th><th>Passive Formula</th><th>Example</th></tr>
+        <tr><td>Simple Present</td><td>He eats rice.</td><td>is/are + V3</td><td>Rice is eaten.</td></tr>
+        <tr><td>Pres. Continuous</td><td>He is eating rice.</td><td>is/are being + V3</td><td>Rice is being eaten.</td></tr>
+        <tr><td>Pres. Perfect</td><td>He has eaten rice.</td><td>has/have been + V3</td><td>Rice has been eaten.</td></tr>
+        <tr><td>Simple Past</td><td>He ate rice.</td><td>was/were + V3</td><td>Rice was eaten.</td></tr>
+        <tr><td>Past Continuous</td><td>He was eating rice.</td><td>was/were being + V3</td><td>Rice was being eaten.</td></tr>
+        <tr><td>Past Perfect</td><td>He had eaten rice.</td><td>had been + V3</td><td>Rice had been eaten.</td></tr>
+        <tr><td>Simple Future</td><td>He will eat rice.</td><td>will be + V3</td><td>Rice will be eaten.</td></tr>
+        <tr><td>Modal</td><td>He can eat rice.</td><td>modal + be + V3</td><td>Rice can be eaten.</td></tr>
+      </table>
+    </div>
+    <div class="oneline"><span class="oneline-label">📌 One-liner — Passive ka secret</span>Passive = [be-verb in correct tense] + V3. Ye formula kisi bhi tense ke liye kaam karta hai!</div>
+  </div>
+</div>
+
+<!-- ══════════ SENTENCE ══════════ -->
+<div class="section" id="sentence">
+  <div class="card">
+    <h2>✍️ Sentence Structure — SVOMPT Formula</h2>
+    <div class="formula">S (Subject) + V (Verb) + O (Object) + M (Manner) + P (Place) + T (Time)</div>
+    <div class="oneline"><span class="oneline-label">📌 One-liner</span>Hindi = TPMOS (Time→Place→Manner→Object→Subject) English = SVOMPT — BILKUL ulta! Isliye confusion hota hai — ab pata chal gaya! 😄</div>
+
+    <div class="breakdown">
+      <div class="sent">"Ramu eats mangoes happily at home every day." — Complete SVOMPT!</div>
+      <div class="bd-row">
+        <div class="chip c-sub"><span class="lbl">S — Subject</span><span class="wd">Ramu</span></div>
+        <div class="chip c-v"><span class="lbl">V — Verb</span><span class="wd">eats</span></div>
+        <div class="chip c-obj"><span class="lbl">O — Object</span><span class="wd">mangoes</span></div>
+        <div class="chip c-man"><span class="lbl">M — Manner</span><span class="wd">happily</span></div>
+        <div class="chip c-pl"><span class="lbl">P — Place</span><span class="wd">at home</span></div>
+        <div class="chip c-time"><span class="lbl">T — Time</span><span class="wd">every day</span></div>
+      </div>
+      <div class="bd-note"><strong>Ramu</strong>=Noun(Subject) · <strong>eats</strong>=V5(He/She/It+s) · <strong>mangoes</strong>=Noun(Object—kya khaya?) · <strong>happily</strong>=Adverb Manner(-ly) · <strong>at home</strong>=Preposition+Noun(Place) · <strong>every day</strong>=Time(Simple Present ka clue!)</div>
+    </div>
+
+    <div class="breakdown">
+      <div class="sent">NEGATIVE: "Ramu does not eat mangoes at home every day."</div>
+      <div class="bd-row">
+        <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">Ramu</span></div>
+        <div class="chip c-help"><span class="lbl">Helping V</span><span class="wd">does</span></div>
+        <div class="chip c-neg"><span class="lbl">Negative</span><span class="wd">not</span></div>
+        <div class="chip c-v"><span class="lbl">V1 ✅</span><span class="wd">eat</span></div>
+        <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">mangoes</span></div>
+        <div class="chip c-pl"><span class="lbl">Place</span><span class="wd">at home</span></div>
+        <div class="chip c-time"><span class="lbl">Time</span><span class="wd">every day</span></div>
+      </div>
+      <div class="bd-note"><strong>does</strong> = He/She/It ke liye helping verb | <strong>not</strong> = negative karta hai | <strong>eat</strong> = V1! (TRAP: "does" aaya toh verb se "s" wapas jati hai — "does eats" ❌ "does eat" ✅) | Yaad rakho: DOES ALREADY HAS THE 's' — verb ko dene ki zarurat nahi! 🎯</div>
+    </div>
+
+    <div class="breakdown">
+      <div class="sent">QUESTION: "Does Ramu eat mangoes at home every day?"</div>
+      <div class="bd-row">
+        <div class="chip c-help"><span class="lbl">Helping V (Front!)</span><span class="wd">Does</span></div>
+        <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">Ramu</span></div>
+        <div class="chip c-v"><span class="lbl">V1</span><span class="wd">eat</span></div>
+        <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">mangoes</span></div>
+        <div class="chip c-pl"><span class="lbl">Place</span><span class="wd">at home</span></div>
+        <div class="chip c-time"><span class="lbl">Time</span><span class="wd">every day?</span></div>
+      </div>
+      <div class="bd-note">Question = Helping verb FRONT pe aajata hai! | Positive: "Ramu eats" → Question: "Does Ramu eat?" | <strong>Do</strong> = I/You/We/They | <strong>Does</strong> = He/She/It | WH Questions: WH word + helping verb + subject + V1 + ... 🎯</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ONE-LINE RULES ══════════ -->
+<div class="section" id="oneline">
+  <div class="card yellow">
+    <h2>📌 One-Line Rules — Ek baar padho, hamesha yaad!</h2>
+    <p style="color:var(--muted);margin-bottom:16px;">Yaar, ye woh rules hai jo agar yaad ho jaaye toh 80% English mistakes automatically stop ho jaati hai! 🔥</p>
+    <div class="rules-grid">
+      <div class="rule-card"><div class="rule-tag">Modal Rule</div><p><strong>Modal ke baad hamesha V1</strong> — "Can go ✅ / Can to go ❌ / Can going ❌"</p></div>
+      <div class="rule-card"><div class="rule-tag">Does/Do Trap</div><p><strong>"Does" ke baad verb se "s" hata do</strong> — "Does he eat ✅ / Does he eats ❌"</p></div>
+      <div class="rule-card"><div class="rule-tag">Passive Always V3</div><p><strong>Passive mein hamesha V3</strong> — "was eaten ✅ / was ate ❌ / was eat ❌"</p></div>
+      <div class="rule-card"><div class="rule-tag">Article Sound Rule</div><p><strong>A/An = spelling nahi sound dekho</strong> — "An hour ✅ / A hour ❌ / A university ✅ / An university ❌"</p></div>
+      <div class="rule-card"><div class="rule-tag">Continuous States</div><p><strong>State verbs ke saath -ing mat lagao</strong> — "I love ✅ / I am loving ❌" (know, like, hate, have, belong)</p></div>
+      <div class="rule-card"><div class="rule-tag">Has vs Have</div><p><strong>Has = He/She/It | Have = I/You/We/They</strong> — "She has ✅ / She have ❌"</p></div>
+      <div class="rule-card"><div class="rule-tag">Was vs Were</div><p><strong>Was = I/He/She/It | Were = You/We/They</strong> — "I was ✅ / I were ❌"</p></div>
+      <div class="rule-card"><div class="rule-tag">Perfect + V3</div><p><strong>have/has/had ke baad hamesha V3</strong> — "has eaten ✅ / has ate ❌ / has eat ❌"</p></div>
+      <div class="rule-card"><div class="rule-tag">Adjective Position</div><p><strong>Adjective noun se pehle aata hai</strong> — "beautiful girl ✅ / girl beautiful ❌"</p></div>
+      <div class="rule-card"><div class="rule-tag">Adverb -ly</div><p><strong>Adverb mostly -ly pe khatam hota hai</strong> — "quickly, happily, seriously" — lekin "fast, hard, late" bhi adverb hai!</p></div>
+      <div class="rule-card"><div class="rule-tag">Two Past Events</div><p><strong>Do past mein, pehle wala = had + V3</strong> — "He had left before I arrived."</p></div>
+      <div class="rule-card"><div class="rule-tag">For vs Since</div><p><strong>FOR = duration (kitne time ke liye) | SINCE = starting point (kab se)</strong> — "for 2 hours / since morning"</p></div>
+      <div class="rule-card"><div class="rule-tag">Clue Words Gold</div><p><strong>"yesterday/ago/last" → Simple Past | "just/already/yet" → Present Perfect | "by" + future time → Future Perfect</strong></p></div>
+      <div class="rule-card"><div class="rule-tag">Intransitive = No Passive</div><p><strong>Object nahi toh passive nahi</strong> — "He sleeps" ka passive nahi! (die, arrive, go, happen — ye passive mein nahi jaate)</p></div>
+      <div class="rule-card"><div class="rule-tag">Pronoun in Passive</div><p><strong>Passive mein subject pronoun change hota hai</strong> — I→me, he→him, she→her, they→them. "By him ✅ / by he ❌"</p></div>
+      <div class="rule-card"><div class="rule-tag">Question Word Order</div><p><strong>WH + Helping verb + Subject + V1</strong> — "Why does she study? ✅ / Why she does study? ❌"</p></div>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <h2>🚦 Tense Clue Words — Traffic Light System</h2>
+    <div class="tbl-wrap">
+      <table>
+        <tr><th>Ye dekha sentence mein?</th><th>Ye tense use karo!</th><th>Example</th></tr>
+        <tr><td style="color:var(--green)">always, usually, often, every __, sometimes, never, rarely, daily</td><td>✅ Simple Present</td><td>He always sleeps late.</td></tr>
+        <tr><td style="color:var(--green)">now, right now, at this moment, currently, look!, listen!, at present</td><td>✅ Present Continuous</td><td>Look! She is dancing.</td></tr>
+        <tr><td style="color:var(--green)">just, already, yet, never, ever, recently, lately, so far</td><td>✅ Present Perfect</td><td>I have just eaten.</td></tr>
+        <tr><td style="color:var(--green)">for (duration) + still happening, since (start point) + still happening</td><td>✅ Present Perfect Continuous</td><td>For 2 hrs + still going.</td></tr>
+        <tr><td style="color:var(--accent)">yesterday, last night/week/year, ago, in [past year], then, once, when (past)</td><td>✅ Simple Past</td><td>He left yesterday.</td></tr>
+        <tr><td style="color:var(--accent)">while, when + interruption, at [specific past time]</td><td>✅ Past Continuous</td><td>She was sleeping when...</td></tr>
+        <tr><td style="color:var(--accent)">before, after, by the time (past), already (past), had barely/scarcely</td><td>✅ Past Perfect</td><td>Train had left before I arrived.</td></tr>
+        <tr><td style="color:var(--blue)">tomorrow, next week/month, soon, in the future, later</td><td>✅ Simple Future</td><td>I will call tomorrow.</td></tr>
+        <tr><td style="color:var(--blue)">by [future time], by the time [future]</td><td>✅ Future Perfect</td><td>By 5pm, I will have done it.</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ VOCAB ══════════ -->
+<div class="section" id="vocab">
+  <div class="card purple">
+    <h2>📖 Vocabulary — Smart Tricks</h2>
+    <div class="trick"><div class="trick-label">🔥 Root Word Trick — 1 seekho, 20 free!</div>
+      <strong>ROOT "DICT" = say/bol</strong>: <span class="pill pa">Dictate</span>(bolwao) · <span class="pill pg">Dictionary</span>(words ka collection) · <span class="pill pb">Predict</span>(pehle bol do) · <span class="pill py">Contradict</span>(ulta bol do) · <span class="pill pp">Verdict</span>(court mein bol do)<br><br>
+      <strong>ROOT "PORT" = carry/le jaao</strong>: <span class="pill pa">Export</span> · <span class="pill pg">Import</span> · <span class="pill pb">Transport</span> · <span class="pill py">Report</span> · <span class="pill pp">Support</span><br><br>
+      <strong>ROOT "SCRIB/SCRIPT" = write</strong>: <span class="pill pa">Describe</span> · <span class="pill pg">Subscribe</span> · <span class="pill pb">Manuscript</span> · <span class="pill py">Prescribe</span> · <span class="pill pp">Transcript</span>
+    </div>
+    <div class="trick"><div class="trick-label">🔥 Prefix + Suffix Magic</div>
+      <strong>Prefixes:</strong> un-(nahi) · re-(dubara) · pre-(pehle) · dis-(opposite) · over-(zyada) · under-(kam) · mis-(galat) · co-(saath)<br>
+      <strong>Suffixes:</strong> -ful(bhara) · -less(bina) · -er/-or(karne wala) · -tion(result) · -ment(act of) · -ness(state of) · -able(capable) · -ish(thoda sa)
+    </div>
+    <div class="trick"><div class="trick-label">🔥 Keyword Method — Weird image banao!</div>
+      "Serendipity" (unexpected good luck) → Imagine "Serena (Williams) dipping tea" aur galti se million dollar lottery ticket milti hai chai mein! 😂 Ek baar hasoge — kabhi nahi bhuloge!<br><br>
+      "Verbose" (bahut bolta hai) = Very + Bose speaker jo kabhi band nahi hota! 🔊
+    </div>
+  </div>
+  <div class="card"><h2>💬 Daily Use Phrases</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>English</th><th>Hindi</th><th>Kab?</th></tr>
+      <tr><td>What do you mean?</td><td>Matlab kya hai?</td><td>Confusion mein</td></tr>
+      <tr><td>Could you say that again?</td><td>Ek baar aur bologe?</td><td>Samjha nahi</td></tr>
+      <tr><td>I'll get back to you.</td><td>Baad mein bataunga.</td><td>Time chahiye</td></tr>
+      <tr><td>That makes sense.</td><td>Samjh aa gaya!</td><td>Kuch samjhe tab</td></tr>
+      <tr><td>To be honest...</td><td>Sachchi kahun toh...</td><td>Honest opinion</td></tr>
+      <tr><td>You've got a point.</td><td>Teri baat mein dam hai.</td><td>Agree karte waqt</td></tr>
+      <tr><td>Let me think about it.</td><td>Sochta hun.</td><td>Decision pending</td></tr>
+      <tr><td>Could you speak slowly?</td><td>Dheere bolo please.</td><td>Fast English sun ke</td></tr>
+      <tr><td>I'm not sure about that.</td><td>Pakka pata nahi.</td><td>Doubt ho</td></tr>
+      <tr><td>By the way...</td><td>Waise...</td><td>Topic change</td></tr>
+    </table></div>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div class="section" id="quiz">
+  <div class="score-wrap" id="scoreWrap">
+    <h3>Quiz Khatam! 🎉</h3>
+    <div class="score-num" id="scoreNum">0/12</div>
+    <p id="scoreMsg" style="color:var(--muted);margin-top:8px;font-size:.93rem;"></p>
+    <button class="retry-btn" onclick="resetQuiz()">🔄 Dubara Try Karo!</button>
+  </div>
+
+  <div id="quizContent">
+    <div class="card purple">
+      <h2>🎯 Super Quiz — Full Grammar Test!</h2>
+      <p style="color:var(--muted);margin-bottom:6px;">Har sahi/galat answer ke baad <strong>Sentence X-Ray</strong> milegi — samjho "kyun" woh sahi tha! 🔬</p>
+      <div class="prog-txt" id="progTxt">Score: 0 / 12</div>
+
+      <!-- Q1 -->
+      <div class="quiz-q" id="q1">
+        <div class="qnum">Q1 — Parts of Speech</div>
+        <div class="qtxt">"The <u>extremely</u> <u>beautiful</u> bird sings <u>sweetly</u>." — ye teen underlined words kya hai?</div>
+        <div class="qhint">💡 Hint: Noun describe karta = Adjective | Verb describe karta = Adverb | Adjective describe karta = bhi Adverb!</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q1',false)">Teeno Adjective hai</button>
+          <button class="qopt" onclick="qa(this,'q1',false)">Teeno Adverb hai</button>
+          <button class="qopt" onclick="qa(this,'q1',true)">extremely=Adverb, beautiful=Adjective, sweetly=Adverb</button>
+          <button class="qopt" onclick="qa(this,'q1',false)">extremely=Adjective, beautiful=Adjective, sweetly=Adverb</button>
+        </div>
+        <div class="qexpl" id="q1-ex">
+          <div class="qexpl-hd">🔬 Sentence X-Ray</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-help"><span class="lbl">Article</span><span class="wd">The</span></div>
+              <div class="chip c-adj"><span class="lbl">Adverb ✅</span><span class="wd">extremely</span></div>
+              <div class="chip c-adj"><span class="lbl">Adjective ✅</span><span class="wd">beautiful</span></div>
+              <div class="chip c-sub"><span class="lbl">Noun (S)</span><span class="wd">bird</span></div>
+              <div class="chip c-v"><span class="lbl">Verb V5</span><span class="wd">sings</span></div>
+              <div class="chip c-man"><span class="lbl">Adverb ✅</span><span class="wd">sweetly</span></div>
+            </div>
+            <div class="bd-note"><strong>extremely</strong> = "beautiful" (Adjective) ko describe karta hai → Adverb (Adverb adjective bhi describe kar sakta hai!) | <strong>beautiful</strong> = "bird" (Noun) ko describe karta hai → Adjective | <strong>sweetly</strong> = "sings" (Verb) ko describe karta hai → Adverb (-ly) | Rule: Noun describe = Adj, Verb/Adj/Adverb describe = Adverb 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q2 -->
+      <div class="quiz-q" id="q2">
+        <div class="qnum">Q2 — Articles</div>
+        <div class="qtxt">"___ honest man joined ___ MBA program at ___ university."</div>
+        <div class="qhint">💡 Hint: SOUND dekho! honest ka sound? MBA ka sound? university ka sound?</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q2',false)">A honest ... a MBA ... a university</button>
+          <button class="qopt" onclick="qa(this,'q2',true)">An honest ... an MBA ... a university</button>
+          <button class="qopt" onclick="qa(this,'q2',false)">An honest ... a MBA ... an university</button>
+          <button class="qopt" onclick="qa(this,'q2',false)">A honest ... an MBA ... an university</button>
+        </div>
+        <div class="qexpl" id="q2-ex">
+          <div class="qexpl-hd">🔬 Sentence X-Ray</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-help"><span class="lbl">Article ✅</span><span class="wd">An</span></div>
+              <div class="chip c-adj"><span class="lbl">Adjective</span><span class="wd">honest</span></div>
+              <div class="chip c-sub"><span class="lbl">Noun (S)</span><span class="wd">man</span></div>
+              <div class="chip c-v"><span class="lbl">V2</span><span class="wd">joined</span></div>
+              <div class="chip c-help"><span class="lbl">Article ✅</span><span class="wd">an</span></div>
+              <div class="chip c-obj"><span class="lbl">Noun (O)</span><span class="wd">MBA program</span></div>
+              <div class="chip c-help"><span class="lbl">Article ✅</span><span class="wd">a</span></div>
+              <div class="chip c-pl"><span class="lbl">Noun</span><span class="wd">university</span></div>
+            </div>
+            <div class="bd-note"><strong>An honest</strong>: 'h' silent → first sound = vowel 'o' → An ✅ | <strong>an MBA</strong>: M padha jaata hai "em" → vowel 'e' sound → An ✅ | <strong>a university</strong>: U padha jaata hai "you" → consonant 'y' sound → A ✅ | MEGA RULE: Sound dekho, spelling nahi! 🔥</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q3 -->
+      <div class="quiz-q" id="q3">
+        <div class="qnum">Q3 — Tense Identification</div>
+        <div class="qtxt">"Meri behen subah se khaana bana rahi hai." — English mein kaunsa tense sahi hai?</div>
+        <div class="qhint">💡 Hint: "Subah se" = since morning = starting point + abhi bhi chal raha hai!</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q3',false)">My sister is cooking food since morning. ❓</button>
+          <button class="qopt" onclick="qa(this,'q3',true)">My sister has been cooking food since morning. ✅</button>
+          <button class="qopt" onclick="qa(this,'q3',false)">My sister was cooking food since morning. ❓</button>
+          <button class="qopt" onclick="qa(this,'q3',false)">My sister has cooked food since morning. ❓</button>
+        </div>
+        <div class="qexpl" id="q3-ex">
+          <div class="qexpl-hd">🔬 Sentence X-Ray</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">My sister</span></div>
+              <div class="chip c-help"><span class="lbl">Helping V ✅</span><span class="wd">has been</span></div>
+              <div class="chip c-v"><span class="lbl">V-ing ✅</span><span class="wd">cooking</span></div>
+              <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">food</span></div>
+              <div class="chip c-time"><span class="lbl">Since ⭐</span><span class="wd">since morning</span></div>
+            </div>
+            <div class="bd-note"><strong>has been</strong> = My sister = She = 3rd singular → has been (not have been!) | <strong>cooking</strong> = V-ing form | <strong>since morning</strong> = starting point, ABHI BHI chal raha hai → Present Perfect Continuous! | "was cooking since" ❌ — was = past, since nahi suit karta simple past ke saath | "has cooked" ❌ — has cooked = khatam ho gaya (Perfect), lekin yahan abhi bhi chal raha hai! 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q4 -->
+      <div class="quiz-q" id="q4">
+        <div class="qnum">Q4 — Simple Present Negative</div>
+        <div class="qtxt">"She ___ (not/watch) scary movies because she ___ (not/like) horror." — sahi fill-in?</div>
+        <div class="qhint">💡 Hint: She = He/She/It = Does. But does aane ke baad verb mein 's' nahi lagta!</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q4',false)">She don't watches ... she don't likes.</button>
+          <button class="qopt" onclick="qa(this,'q4',false)">She does not watches ... she does not likes.</button>
+          <button class="qopt" onclick="qa(this,'q4',true)">She does not watch ... she does not like.</button>
+          <button class="qopt" onclick="qa(this,'q4',false)">She not watch ... she not like.</button>
+        </div>
+        <div class="qexpl" id="q4-ex">
+          <div class="qexpl-hd">🔬 Sentence X-Ray</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">She</span></div>
+              <div class="chip c-help"><span class="lbl">Helping V ✅</span><span class="wd">does</span></div>
+              <div class="chip c-neg"><span class="lbl">Negative</span><span class="wd">not</span></div>
+              <div class="chip c-v"><span class="lbl">V1 ✅ (not V5!)</span><span class="wd">watch</span></div>
+              <div class="chip c-conj"><span class="lbl">Conjunction</span><span class="wd">because</span></div>
+              <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">she</span></div>
+              <div class="chip c-help"><span class="lbl">Helping V</span><span class="wd">does</span></div>
+              <div class="chip c-neg"><span class="lbl">Negative</span><span class="wd">not</span></div>
+              <div class="chip c-v"><span class="lbl">V1 ✅</span><span class="wd">like</span></div>
+            </div>
+            <div class="bd-note"><strong>GOLDEN TRAP:</strong> "She watches" (positive) → "She does not watch" (negative, 's' jaati hai!) | <strong>does</strong> mein pehle se 's' hai — verb ko 's' nahi dena! | "because" = Conjunction (reason batata hai) | Ye ek bahut common mistake hai — hamesha yaad rakhna: <strong>DOES NOT + V1 (without s)</strong> ✅ 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q5 -->
+      <div class="quiz-q" id="q5">
+        <div class="qnum">Q5 — Past Perfect</div>
+        <div class="qtxt">"Jab doctor aaya, patient pehle hi ___ (die)." — 2 past events mein pehle wala kya tha?</div>
+        <div class="qhint">💡 Hint: Patient pehle mara, doctor baad mein aaya. Pehle wala = had + V3!</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q5',false)">...the patient already died.</button>
+          <button class="qopt" onclick="qa(this,'q5',false)">...the patient was already dying.</button>
+          <button class="qopt" onclick="qa(this,'q5',true)">...the patient had already died.</button>
+          <button class="qopt" onclick="qa(this,'q5',false)">...the patient has already died.</button>
+        </div>
+        <div class="qexpl" id="q5-ex">
+          <div class="qexpl-hd">🔬 Sentence X-Ray</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-time"><span class="lbl">Time clause</span><span class="wd">When the doctor came</span></div>
+              <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">the patient</span></div>
+              <div class="chip c-help"><span class="lbl">Helping V ✅</span><span class="wd">had</span></div>
+              <div class="chip c-adj"><span class="lbl">Adverb ⭐</span><span class="wd">already</span></div>
+              <div class="chip c-v"><span class="lbl">V3 ✅</span><span class="wd">died</span></div>
+            </div>
+            <div class="bd-note"><strong>came</strong> = doctor aaya → Simple Past (ye baad mein hua) | <strong>had died</strong> = patient mara → Past Perfect (ye pehle hua) | <strong>had</strong> = sabke liye same (I had / She had / The patient had — sab had!) | <strong>died</strong> = die ka V3 (regular verb → +d) | <strong>already</strong> = Past Perfect hint | "has died" ❌ — Present Perfect hai, past mein nahi jaata! 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q6 -->
+      <div class="quiz-q" id="q6">
+        <div class="qnum">Q6 — Active to Passive</div>
+        <div class="qtxt">"The students are writing the exam carefully." — Passive kya hoga?</div>
+        <div class="qhint">💡 Hint: Present Continuous Passive = is/are being + V3. Object front pe aata hai!</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q6',false)">The exam is written carefully by the students.</button>
+          <button class="qopt" onclick="qa(this,'q6',false)">The exam was being written carefully by the students.</button>
+          <button class="qopt" onclick="qa(this,'q6',true)">The exam is being written carefully by the students.</button>
+          <button class="qopt" onclick="qa(this,'q6',false)">The exam has been written carefully by the students.</button>
+        </div>
+        <div class="qexpl" id="q6-ex">
+          <div class="qexpl-hd">🔬 Sentence X-Ray — Active vs Passive</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-sub"><span class="lbl">New Subject ✅</span><span class="wd">The exam</span></div>
+              <div class="chip c-help"><span class="lbl">Passive Formula ✅</span><span class="wd">is being</span></div>
+              <div class="chip c-v"><span class="lbl">V3 ✅</span><span class="wd">written</span></div>
+              <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">carefully</span></div>
+              <div class="chip c-help"><span class="lbl">by + Agent</span><span class="wd">by the students</span></div>
+            </div>
+            <div class="bd-note">Active: "students [S] are writing [V-ing] exam [O]" → Passive: "exam [new S] is being written [passive] by students" | <strong>is being</strong> = Present Continuous passive formula (is/are being + V3) | <strong>written</strong> = write ka V3 (write→wrote→written) | "was being" ❌ — past ho jaata! "has been" ❌ — Perfect ho jaata! | <strong>carefully</strong> = Adverb manner, position nahi badhta 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q7 -->
+      <div class="quiz-q" id="q7">
+        <div class="qnum">Q7 — Modal Verb</div>
+        <div class="qtxt">"Tumhe English zyada practice karni chahiye roz." — Best translation kaunsa hai?</div>
+        <div class="qhint">💡 Hint: "Chahiye" = advice = should. Modal ke baad V1 (no "to", no "-ing")!</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q7',false)">You should to practice English more daily.</button>
+          <button class="qopt" onclick="qa(this,'q7',false)">You should practicing English more daily.</button>
+          <button class="qopt" onclick="qa(this,'q7',true)">You should practice English more daily.</button>
+          <button class="qopt" onclick="qa(this,'q7',false)">You should practiced English more daily.</button>
+        </div>
+        <div class="qexpl" id="q7-ex">
+          <div class="qexpl-hd">🔬 Sentence X-Ray</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">You</span></div>
+              <div class="chip c-help"><span class="lbl">Modal ✅</span><span class="wd">should</span></div>
+              <div class="chip c-v"><span class="lbl">V1 ✅ (bare)</span><span class="wd">practice</span></div>
+              <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">English</span></div>
+              <div class="chip c-adj"><span class="lbl">Adverb</span><span class="wd">more</span></div>
+              <div class="chip c-time"><span class="lbl">Time</span><span class="wd">daily</span></div>
+            </div>
+            <div class="bd-note"><strong>should</strong> = Modal (advice) | <strong>practice</strong> = V1 bare infinitive | TRAPS: "should to practice" ❌ (Modal ke baad "to" nahi!), "should practicing" ❌ (Modal ke baad -ing nahi!), "should practiced" ❌ (Modal ke baad V2 nahi!) | <strong>more</strong> = Adverb (comparison) | <strong>daily</strong> = Adverb time 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q8 -->
+      <div class="quiz-q" id="q8">
+        <div class="qnum">Q8 — Future Perfect</div>
+        <div class="qtxt">"Agले Sunday tak main ye poori course ___ (complete)." — kaunsa sahi hai?</div>
+        <div class="qhint">💡 Hint: "By next Sunday" = by + future time = Future Perfect ka signature!</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q8',false)">By next Sunday I will complete this course.</button>
+          <button class="qopt" onclick="qa(this,'q8',false)">By next Sunday I will be completing this course.</button>
+          <button class="qopt" onclick="qa(this,'q8',true)">By next Sunday I will have completed this course.</button>
+          <button class="qopt" onclick="qa(this,'q8',false)">By next Sunday I am completing this course.</button>
+        </div>
+        <div class="qexpl" id="q8-ex">
+          <div class="qexpl-hd">🔬 Sentence X-Ray</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-time"><span class="lbl">Deadline ⭐</span><span class="wd">By next Sunday</span></div>
+              <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">I</span></div>
+              <div class="chip c-help"><span class="lbl">Helping V ✅</span><span class="wd">will have</span></div>
+              <div class="chip c-v"><span class="lbl">V3 ✅</span><span class="wd">completed</span></div>
+              <div class="chip c-obj"><span class="lbl">Object</span><span class="wd">this course</span></div>
+            </div>
+            <div class="bd-note"><strong>"By next Sunday"</strong> = FUTURE PERFECT ka NUMBER ONE clue! | <strong>will have</strong> = Future Perfect formula (sabke liye same) | <strong>completed</strong> = V3 (regular verb: complete + d) | "will complete" = Simple Future (deadline feel nahi deta) | "will be completing" = Future Continuous (wo waqt CHAL raha hoga, KHATAM nahi) | Future Perfect = deadline se PEHLE khatam ho jaayega! 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q9 -->
+      <div class="quiz-q" id="q9">
+        <div class="qnum">Q9 — Full Sentence SVOMPT</div>
+        <div class="qtxt">"She sings beautifully on stage every night." — Identify karo: Manner, Place, Time!</div>
+        <div class="qhint">💡 Hint: SVOMPT order yaad karo — Manner(kaise?) Place(kahan?) Time(kab?)</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q9',false)">Manner=on stage, Place=beautifully, Time=every night</button>
+          <button class="qopt" onclick="qa(this,'q9',false)">Manner=every night, Place=on stage, Time=beautifully</button>
+          <button class="qopt" onclick="qa(this,'q9',true)">Manner=beautifully, Place=on stage, Time=every night</button>
+          <button class="qopt" onclick="qa(this,'q9',false)">Manner=beautifully, Place=every night, Time=on stage</button>
+        </div>
+        <div class="qexpl" id="q9-ex">
+          <div class="qexpl-hd">🔬 Full SVOMPT X-Ray</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-sub"><span class="lbl">S — Subject</span><span class="wd">She</span></div>
+              <div class="chip c-v"><span class="lbl">V — Verb V5</span><span class="wd">sings</span></div>
+              <div class="chip c-man"><span class="lbl">M — Manner ✅</span><span class="wd">beautifully</span></div>
+              <div class="chip c-pl"><span class="lbl">P — Place ✅</span><span class="wd">on stage</span></div>
+              <div class="chip c-time"><span class="lbl">T — Time ✅</span><span class="wd">every night</span></div>
+            </div>
+            <div class="bd-note"><strong>beautifully</strong> = Adverb (-ly) = Manner (kaise gaati hai? = beautifully!) | <strong>on stage</strong> = Prepositional phrase = Place (kahan? = on stage!) | <strong>every night</strong> = Time expression (kab? = every night!) | <strong>sings</strong> = V5 (She = He/She/It → sing+s) | SVOMPT order: Subject→Verb→(no object here, verb is intransitive)→Manner→Place→Time ✅ 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q10 -->
+      <div class="quiz-q" id="q10">
+        <div class="qnum">Q10 — Past Continuous + Simple Past Combo</div>
+        <div class="qtxt">"Main neend mein tha jab meri phone ki ghanti baji." — Sahi English?</div>
+        <div class="qhint">💡 Hint: Background action (so raha tha) + Interruption (ghanti baji) — Classic combo!</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q10',false)">I slept when my phone rang.</button>
+          <button class="qopt" onclick="qa(this,'q10',true)">I was sleeping when my phone rang.</button>
+          <button class="qopt" onclick="qa(this,'q10',false)">I had slept when my phone rang.</button>
+          <button class="qopt" onclick="qa(this,'q10',false)">I sleep when my phone is ringing.</button>
+        </div>
+        <div class="qexpl" id="q10-ex">
+          <div class="qexpl-hd">🔬 Sentence X-Ray — Dual Tense!</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-sub"><span class="lbl">S</span><span class="wd">I</span></div>
+              <div class="chip c-help"><span class="lbl">Past Cont. ✅</span><span class="wd">was sleeping</span></div>
+              <div class="chip c-conj"><span class="lbl">Conjunction</span><span class="wd">when</span></div>
+              <div class="chip c-sub"><span class="lbl">S</span><span class="wd">my phone</span></div>
+              <div class="chip c-v"><span class="lbl">Simple Past ✅</span><span class="wd">rang</span></div>
+            </div>
+            <div class="bd-note"><strong>was sleeping</strong> = Past Continuous (background action — chal rahi thi) | <strong>when</strong> = Conjunction (dono events connect karta hai) | <strong>rang</strong> = ring ka V2 (ring→rang→rung) = Simple Past (interruption!) | Classic formula: PAST CONTINUOUS (background) + WHEN + SIMPLE PAST (interruption) 🏆 | "I slept when rang" ❌ — dono events equal weight pe aa jaate, background + interruption feel nahi deta</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q11 -->
+      <div class="quiz-q" id="q11">
+        <div class="qnum">Q11 — Passive Voice Pronoun Change</div>
+        <div class="qtxt">"They invited me to the party." — Passive mein kya hoga?</div>
+        <div class="qhint">💡 Hint: Passive mein pronoun change hota hai! "me" → subject ban jaata hai → "I"</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q11',false)">Me was invited to the party by them.</button>
+          <button class="qopt" onclick="qa(this,'q11',true)">I was invited to the party by them.</button>
+          <button class="qopt" onclick="qa(this,'q11',false)">I was invited to the party by they.</button>
+          <button class="qopt" onclick="qa(this,'q11',false)">I am invited to the party by them.</button>
+        </div>
+        <div class="qexpl" id="q11-ex">
+          <div class="qexpl-hd">🔬 Sentence X-Ray — Pronoun Change!</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-sub"><span class="lbl">New Subject ✅</span><span class="wd">I</span></div>
+              <div class="chip c-help"><span class="lbl">Passive V ✅</span><span class="wd">was</span></div>
+              <div class="chip c-v"><span class="lbl">V3 ✅</span><span class="wd">invited</span></div>
+              <div class="chip c-help"><span class="lbl">by + Agent ✅</span><span class="wd">by them</span></div>
+            </div>
+            <div class="bd-note"><strong>me → I</strong>: Object pronoun (me) subject ban jaata hai toh Subject pronoun (I) use karo! | Pronoun changes: I↔me · he↔him · she↔her · they↔them · we↔us | <strong>them</strong> = They ka object form (by + object pronoun = "by them" ✅ "by they" ❌) | <strong>was</strong> = Simple Past passive, I (singular) → was | <strong>invited</strong> = invite ka V3 (regular → +d) 🎯</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Q12 -->
+      <div class="quiz-q" id="q12">
+        <div class="qnum">Q12 — Master Challenge! 🏆</div>
+        <div class="qtxt">Full analysis: "My best friend has been waiting patiently outside the office since morning because her interview was rescheduled."</div>
+        <div class="qhint">💡 Hint: Do clauses hai — "has been waiting" aur "was rescheduled" — dono ka tense kya hai aur kyun?</div>
+        <div class="qopts">
+          <button class="qopt" onclick="qa(this,'q12',false)">Dono Simple Past hai — kal ka sentence hai</button>
+          <button class="qopt" onclick="qa(this,'q12',false)">"has been waiting" = Present Perfect, "was rescheduled" = Present Passive</button>
+          <button class="qopt" onclick="qa(this,'q12',true)">Pehla = Present Perfect Continuous (since+abhi chal raha) + Doosra = Simple Past Passive (clear past event)</button>
+          <button class="qopt" onclick="qa(this,'q12',false)">Dono Present Continuous hai</button>
+        </div>
+        <div class="qexpl" id="q12-ex">
+          <div class="qexpl-hd">🔬 MASTER X-Ray — Full Sentence!</div>
+          <div class="breakdown">
+            <div class="bd-row">
+              <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">My best friend</span></div>
+              <div class="chip c-help"><span class="lbl">Pres. Perf. Cont. ✅</span><span class="wd">has been</span></div>
+              <div class="chip c-v"><span class="lbl">V-ing ✅</span><span class="wd">waiting</span></div>
+              <div class="chip c-man"><span class="lbl">Manner</span><span class="wd">patiently</span></div>
+              <div class="chip c-pl"><span class="lbl">Place</span><span class="wd">outside office</span></div>
+              <div class="chip c-time"><span class="lbl">Since ⭐</span><span class="wd">since morning</span></div>
+              <div class="chip c-conj"><span class="lbl">Conjunction</span><span class="wd">because</span></div>
+              <div class="chip c-sub"><span class="lbl">Subject</span><span class="wd">her interview</span></div>
+              <div class="chip c-help"><span class="lbl">Past Passive ✅</span><span class="wd">was</span></div>
+              <div class="chip c-v"><span class="lbl">V3 ✅</span><span class="wd">rescheduled</span></div>
+            </div>
+            <div class="bd-note">Clause 1: <strong>has been waiting since morning</strong> = Present Perfect Continuous (since = starting point, abhi bhi wait kar rahi hai!) · <strong>My best friend = She</strong> → has been (not have been!) · <strong>patiently</strong> = Adverb manner · <strong>outside the office</strong> = Place | Clause 2: <strong>was rescheduled</strong> = Simple Past Passive (ek clear past event hua — interview reschedule kiya gaya) · <strong>rescheduled</strong> = V3 · <strong>because</strong> = Conjunction (reason clause!) 🏆 PERFECT SENTENCE!</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /card -->
+  </div><!-- /quizContent -->
+
+  <div class="card green" style="margin-top:10px;">
+    <h2>📅 30-Din Spaced Repetition Challenge!</h2>
+    <div class="tbl-wrap"><table>
+      <tr><th>Week</th><th>Focus</th><th>Daily Task (Spaced!)</th></tr>
+      <tr><td>Week 1</td><td>Parts of Speech + Articles</td><td>5 sentences + Day 1→3→7 repeat</td></tr>
+      <tr><td>Week 2</td><td>Present + Past Tenses</td><td>Same sentence 4 tenses mein likhna</td></tr>
+      <tr><td>Week 3</td><td>Future + Verbs V1/V2/V3</td><td>Irregular verb rap + Feynman explain</td></tr>
+      <tr><td>Week 4</td><td>Active/Passive + Full Practice</td><td>5 convert + paragraph + teach someone!</td></tr>
+    </table></div>
+    <div class="trick"><div class="trick-label">🔥 Final Gyaan — Yaar YE karo aur kuch nahi!</div>
+      1️⃣ <strong>Mirror ke saamne roz 2 min English bolo</strong> — Feynman method!<br>
+      2️⃣ <strong>Koi bhi sentence dikhte hi mentally X-Ray karo</strong> — Subject? Verb? Tense?<br>
+      3️⃣ <strong>Galti karo — log judge nahi karte, woh sochte nahi utna jitna tum sochte ho!</strong> 😂<br>
+      4️⃣ <strong>1-3-7-14 rule follow karo</strong> — Spaced Repetition = hamesha yaad!<br>
+      5️⃣ <strong>Kisi ko sikhaao</strong> — Jo sikhata hai, woh 2x zyada yaad karta hai! 🏆
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+  let score = 0, answered = 0;
+  const total = 12;
+
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function qa(btn, qid, correct) {
+    const q = document.getElementById(qid);
+    if (q.dataset.answered) return;
+    q.dataset.answered = '1';
+    q.querySelectorAll('.qopt').forEach(o => { o.disabled = true; o.style.pointerEvents = 'none'; });
+    btn.classList.add(correct ? 'correct' : 'wrong');
+    const ex = document.getElementById(qid + '-ex');
+    if (ex) ex.classList.add('show');
+    if (correct) score++;
+    answered++;
+    document.getElementById('progTxt').textContent = 'Score: ' + score + ' / ' + total;
+    if (answered === total) setTimeout(showScore, 700);
+  }
+
+  function showScore() {
+    const sw = document.getElementById('scoreWrap');
+    sw.style.display = 'block';
+    document.getElementById('scoreNum').textContent = score + '/' + total;
+    const msgs = [
+      [0,4,'Koi baat nahi yaar! 😊 Ek baar Memory Science tab padho aur phir se try karo! Tu kar sakta hai!'],
+      [5,7,'Bahut acha! 👍 Teri English pakki ho rahi hai! Thodi aur practice aur tu rockstar hai!'],
+      [8,10,'Wah bhai wah! 🔥 Solid performance! Bas ek mahina aur — aur tu fluent ho jaayega!'],
+      [11,12,'LEGEND! 🏆 Perfect ya near-perfect! Tu ab kisi ko bhi English sikha sakta hai! 😂']
+    ];
+    let msg = '';
+    for (const [mn, mx, m] of msgs) { if (score >= mn && score <= mx) { msg = m; break; } }
+    document.getElementById('scoreMsg').textContent = msg;
+    sw.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function resetQuiz() {
+    score = 0; answered = 0;
+    document.getElementById('scoreWrap').style.display = 'none';
+    document.getElementById('progTxt').textContent = 'Score: 0 / ' + total;
+    for (let i = 1; i <= total; i++) {
+      const q = document.getElementById('q' + i);
+      if (!q) continue;
+      delete q.dataset.answered;
+      q.querySelectorAll('.qopt').forEach(o => { o.disabled = false; o.style.pointerEvents = ''; o.classList.remove('correct', 'wrong'); });
+      const ex = document.getElementById('q' + i + '-ex');
+      if (ex) ex.classList.remove('show');
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    const s = document.documentElement.scrollTop || document.body.scrollTop;
+    const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    document.getElementById('scrollBar').style.width = (s / h * 100) + '%';
+  });
+</script>
+</body>
+</html>
